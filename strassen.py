@@ -88,7 +88,7 @@ def matrix_add(matrix_a, matrix_b):
         fixed_a = [matrix_a]
         row_vec = True
     else:
-        fixed_a = matrix_a
+        fixed_a = matrix_a # what if fixed_a = matrix_a is changing something
 
     new_matrix = []
     for i in range(len(fixed_a)):
@@ -106,6 +106,7 @@ def matrix_add(matrix_a, matrix_b):
 
 def matrix_scalar_mult(matrix, s):
     row_vec = False
+    scalar = False
     if(type(matrix[0]) == float or type(matrix[0]) == int):
         fixed = [matrix]
         row_vec = True
@@ -114,10 +115,16 @@ def matrix_scalar_mult(matrix, s):
 
     copy = []
 
+    if type(fixed[0][0]) == int or type(fixed[0][0]) == float:
+        scalar = True
+
     for i in range(len(fixed)):
         row = []
-        for j in range(len(fixed[0])):
-            row.append(s * fixed[i][j])
+        for j in range(len(fixed[0])): #TODO: need a recursive call for this function too
+            if scalar:
+                row.append(s * fixed[i][j])
+            else:
+                row.append(matrix_scalar_mult(fixed[i][j], s))
         copy.append(row)
 
     if row_vec:
@@ -160,6 +167,7 @@ def recur_mult(matrix_a, matrix_b):
         ]
     else:
         a_auxP = [ #TODO: look at if these are still working
+            # is one of these failing cause its mutated before
             matrix_add(matrix_a[0][0], matrix_a[1][1]),
             matrix_add(matrix_a[1][0], matrix_a[1][1]),
             matrix_a[0][0],
