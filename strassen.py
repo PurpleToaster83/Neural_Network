@@ -76,9 +76,6 @@ def unblock(matrix):
     return unblocked
 
 def matrix_add(matrix_a, matrix_b):
-    #TODO: add doesn't know how to work when multiple levels of blocks (recurvive?)
-    # just figure out how scalar bool should work
-    
     scalar = False
     if(type(matrix_a[0][0]) == float or type(matrix_a[0][0]) == int):
         scalar = True
@@ -88,7 +85,7 @@ def matrix_add(matrix_a, matrix_b):
         fixed_a = [matrix_a]
         row_vec = True
     else:
-        fixed_a = matrix_a # what if fixed_a = matrix_a is changing something
+        fixed_a = matrix_a
 
     new_matrix = []
     for i in range(len(fixed_a)):
@@ -97,7 +94,7 @@ def matrix_add(matrix_a, matrix_b):
             if scalar:
                 row.append(fixed_a[i][j] + matrix_b[i][j])
             else:
-                row.append(matrix_add(fixed_a[i][j], matrix_b[i][j]))
+                row.append(matrix_add(fixed_a[i][j], matrix_b[i][j])) #TODO: look at this (think may be source of wierd dimensions)
         new_matrix.append(row)
 
     if row_vec:
@@ -120,7 +117,7 @@ def matrix_scalar_mult(matrix, s):
 
     for i in range(len(fixed)):
         row = []
-        for j in range(len(fixed[0])): #TODO: need a recursive call for this function too
+        for j in range(len(fixed[0])):
             if scalar:
                 row.append(s * fixed[i][j])
             else:
@@ -132,12 +129,6 @@ def matrix_scalar_mult(matrix, s):
     return copy
 
 def recur_mult(matrix_a, matrix_b):
-
-    # prep the matrices by turning them 
-    pad(matrix_a, matrix_b) #TODO: is acting on the object not a copy (want that?)
-    matrix_a = block(matrix_a) #TODO: returns weird - eventually matrix_b becomes not 2x2 composed - return of pad not correct?
-    matrix_b = block(matrix_b)
-
     scalar = False
 
     # decide if its a matrix of scalars or of block matrices
@@ -166,7 +157,7 @@ def recur_mult(matrix_a, matrix_b):
             (matrix_b[1][0] + matrix_b[1][1])
         ]
     else:
-        a_auxP = [ #TODO: look at if these are still working
+        a_auxP = [
             # is one of these failing cause its mutated before
             matrix_add(matrix_a[0][0], matrix_a[1][1]),
             matrix_add(matrix_a[1][0], matrix_a[1][1]),
@@ -194,8 +185,7 @@ def recur_mult(matrix_a, matrix_b):
         if scalar:
             aux_prod.append(a_auxP[m] * b_auxP[m])
         else:
-            aux_prod.append(recur_mult(a_auxP[m], b_auxP[m])) # this is not hitting becuase pad is directyl affecting object pass in
-            #going into recur_mult and coming back up for the flag (scoping)?
+            aux_prod.append(recur_mult(a_auxP[m], b_auxP[m]))
 
 
     # combine the auxilary products to form result matrix entries
@@ -240,8 +230,14 @@ def sm_mult(matrix_a, matrix_b):
     r = len(matrix_a)
     c = len(matrix_b[0])
 
+    # prep the matrices
+    pad(matrix_a, matrix_b)
+    matrix_a = block(matrix_a)
+    matrix_b = block(matrix_b)
+
     matrix_c = recur_mult(matrix_a, matrix_b) # blocked + padded result matrix
-    matrix_c = unblock(matrix_c)
+    matrix_c = unblock(matrix_c) #TODO: recur_mult return is missing a row of actual values (but is kept from trim)
+    # its actually 4 rows below the other ones -- why?
 
     trimmed_c = []
 
