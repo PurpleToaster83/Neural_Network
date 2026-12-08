@@ -72,7 +72,7 @@ def unblock(matrix):
     unblocked = []
     for block_row in matrix:
         for element in unblock(block_row):
-            unblocked.append(element)
+            unblocked.append(element) # don't append all of them
     return unblocked
 
 def matrix_add(matrix_a, matrix_b):
@@ -94,7 +94,7 @@ def matrix_add(matrix_a, matrix_b):
             if scalar:
                 row.append(fixed_a[i][j] + matrix_b[i][j])
             else:
-                row.append(matrix_add(fixed_a[i][j], matrix_b[i][j])) #TODO: look at this (think may be source of wierd dimensions)
+                row.append(matrix_add(fixed_a[i][j], matrix_b[i][j]))
         new_matrix.append(row)
 
     if row_vec:
@@ -236,8 +236,7 @@ def sm_mult(matrix_a, matrix_b):
     matrix_b = block(matrix_b)
 
     matrix_c = recur_mult(matrix_a, matrix_b) # blocked + padded result matrix
-    matrix_c = unblock(matrix_c) #TODO: recur_mult return is missing a row of actual values (but is kept from trim)
-    # its actually 4 rows below the other ones -- why?
+    matrix_c = unblock(matrix_c) #TODO: problem in unblock
 
     trimmed_c = []
 
