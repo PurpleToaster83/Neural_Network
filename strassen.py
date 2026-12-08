@@ -77,59 +77,6 @@ def unblock(matrix):
             unblocked.append(element)
     return unblocked
 
-def matrix_add(matrix_a, matrix_b):
-    scalar = False
-    if(type(matrix_a[0][0]) == float or type(matrix_a[0][0]) == int):
-        scalar = True
-    
-    row_vec = False
-    if(type(matrix_a[0]) == float or type(matrix_a[0]) == int):
-        fixed_a = [matrix_a]
-        row_vec = True
-    else:
-        fixed_a = matrix_a
-
-    new_matrix = Matrix([])
-    for i in range(len(fixed_a)):
-        row = []
-        for j in range(len(fixed_a[0])):
-            if scalar:
-                row.append(fixed_a[i][j] + matrix_b[i][j])
-            else:
-                row.append(matrix_add(fixed_a[i][j], matrix_b[i][j])) #TODO: look at this (think may be source of wierd dimensions)
-        new_matrix.append(row)
-
-    if row_vec:
-        return new_matrix[0]
-    return new_matrix
-
-def matrix_scalar_mult(matrix, s):
-    row_vec = False
-    scalar = False
-    if(type(matrix[0]) == float or type(matrix[0]) == int):
-        fixed = [matrix]
-        row_vec = True
-    else:
-        fixed = matrix
-
-    copy = []
-
-    if type(fixed[0][0]) == int or type(fixed[0][0]) == float:
-        scalar = True
-
-    for i in range(len(fixed)):
-        row = []
-        for j in range(len(fixed[0])):
-            if scalar:
-                row.append(s * fixed[i][j])
-            else:
-                row.append(matrix_scalar_mult(fixed[i][j], s))
-        copy.append(row)
-
-    if row_vec:
-        return Matrix(copy[0])
-    return Matrix(copy)
-
 def recur_mult(matrix_a, matrix_b):
     scalar = False
 
@@ -161,23 +108,23 @@ def recur_mult(matrix_a, matrix_b):
     else:
         a_auxP = [
             # is one of these failing cause its mutated before
-            matrix_add(matrix_a[0][0], matrix_a[1][1]),
-            matrix_add(matrix_a[1][0], matrix_a[1][1]),
+            matrix_a[0][0] + matrix_a[1][1],
+            matrix_a[1][0] + matrix_a[1][1],
             matrix_a[0][0],
             matrix_a[1][1],
-            matrix_add(matrix_a[0][0], matrix_a[0][1]),
-            matrix_add(matrix_a[1][0], matrix_scalar_mult(matrix_a[0][0], -1)),
-            matrix_add(matrix_a[0][1], matrix_scalar_mult(matrix_a[1][1], -1))
+            matrix_a[0][0] + matrix_a[0][1],
+            matrix_a[1][0] - matrix_a[0][0],
+            matrix_a[0][1] - matrix_a[1][1],
         ]
 
         b_auxP = [
-            matrix_add(matrix_b[0][0], matrix_b[1][1]),
+            matrix_b[0][0] + matrix_b[1][1],
             matrix_b[0][0],
-            matrix_add(matrix_b[0][1], matrix_scalar_mult(matrix_b[1][1], -1)),
-            matrix_add(matrix_b[1][0], matrix_scalar_mult(matrix_b[0][0], -1)),
+            matrix_b[0][1] -matrix_b[1][1],
+            matrix_b[1][0] - matrix_b[0][0],
             matrix_b[1][1],
-            matrix_add(matrix_b[0][0], matrix_b[0][1]),
-            matrix_add(matrix_b[1][0], matrix_b[1][1])
+            matrix_b[0][0] + matrix_b[0][1],
+            matrix_b[1][0] + matrix_b[1][1]
         ]
 
     aux_prod = []
