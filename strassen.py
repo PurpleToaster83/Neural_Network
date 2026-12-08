@@ -1,8 +1,6 @@
-from Matrix import Matrix
-
 def pad(matrix_a, matrix_b):
     # determine largest dimension amoung the two matrices
-    max_d = max(matrix_a.rows, matrix_a.columns, matrix_b.rows, matrix_b.columns)
+    max_d = max(len(matrix_a), len(matrix_a[0]), len(matrix_b), len(matrix_b[0]))
 
     # the side must be a power of 2
     power = max_d.bit_length() - 1 # look for the MSB of max_d
@@ -14,8 +12,8 @@ def pad(matrix_a, matrix_b):
 def square(matrix, n):
 
     # determine dimensions of matrix
-    r = matrix.rows
-    c = matrix.columns
+    r = len(matrix)
+    c = len(matrix[0])
 
     # add zero padding if not 2 power to rows or columns
     if r != n:
@@ -30,12 +28,12 @@ def square(matrix, n):
 
 def block(matrix):
 
-    if matrix.rows <= 2:
+    if (len(matrix) <= 2):
         return matrix
 
     # determine dimensions of matrix
-    r = matrix.rows
-    col = matrix.columns
+    r = len(matrix)
+    col = len(matrix[0])
 
     a = []
     b = []
@@ -63,8 +61,8 @@ def block(matrix):
             d.append(two_par)
 
     if len(a) > 2:
-        return Matrix([[block(a), block(b)], [block(c), block(d)]])
-    return Matrix([[a, b], [c, d]])
+        return [[block(a), block(b)], [block(c), block(d)]]
+    return [[a, b], [c, d]]
 
 def unblock(matrix):
 
@@ -89,7 +87,7 @@ def matrix_add(matrix_a, matrix_b):
     else:
         fixed_a = matrix_a
 
-    new_matrix = Matrix([])
+    new_matrix = []
     for i in range(len(fixed_a)):
         row = []
         for j in range(len(fixed_a[0])):
@@ -127,8 +125,8 @@ def matrix_scalar_mult(matrix, s):
         copy.append(row)
 
     if row_vec:
-        return Matrix(copy[0])
-    return Matrix(copy)
+        return copy[0]
+    return copy
 
 def recur_mult(matrix_a, matrix_b):
     scalar = False
@@ -229,6 +227,9 @@ def recur_mult(matrix_a, matrix_b):
     return result
 
 def sm_mult(matrix_a, matrix_b):
+    r = len(matrix_a)
+    c = len(matrix_b[0])
+
     # prep the matrices
     pad(matrix_a, matrix_b)
     matrix_a = block(matrix_a)
@@ -241,9 +242,9 @@ def sm_mult(matrix_a, matrix_b):
     trimmed_c = []
 
     # get rid of padding 0s
-    for h in range(matrix_a.rows):
+    for h in range(r):
         row = []
-        for e in range(matrix_b.columns):
+        for e in range(c):
             row.append(matrix_c[h][e])
         trimmed_c.append(row)
 
@@ -279,11 +280,7 @@ def main():
     #TODO: need a way to handle row vector "matrices"
     # essentially need a way to handle clean edge cases
     # also should check if dimensions can be mult. (this won't throw the same flag as other because padding)
-
-    A = Matrix(a)
-    B = Matrix(b)
-
-    c = sm_mult(A, B) #TODO: this should return a new matrix now
+    c = sm_mult(a, b)
     print(c)
     print('blah blah')
 
