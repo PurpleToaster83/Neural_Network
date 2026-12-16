@@ -17,8 +17,9 @@ Backpropagation
 * Dropout
     * removed neurons/nodes to prevent overlearning
 
-* Straussen Algorithm
+* Strassen Algorithm
     * fast O(n^log2(n)) matrix multiplication
+    * also put in PDF info on tensor rank decomposition
 
 Gradient Descent
 * Basic linear regression model
