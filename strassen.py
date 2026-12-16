@@ -65,7 +65,8 @@ def block(matrix):
     return [[a, b], [c, d]]
 
 def unblock(matrix):
-    #TODO: fix this
+    if type(matrix[0][0]) == float or type(matrix[0][0]) == int:
+        return matrix
     if type(matrix[0][0][0]) == float or type(matrix[0][0][0]) == int:
         return [matrix[0][0] + matrix[1][0], matrix[0][1] + matrix[1][1]]
 
@@ -250,34 +251,19 @@ def sm_mult(matrix_a, matrix_b):
             row.append(matrix_c[h][e])
         trimmed_c.append(row)
 
+    if len(trimmed_c) == 1 and len(trimmed_c[0]) == 1:
+        return trimmed_c[0][0]
     return trimmed_c
 
 def main():
     a = [
-        [1, 2, 3, 9],
-        [4, 5, 6, 9],
-        [1, 2, 3, 9],
-        [4, 5, 6, 9],
-        [1, 2, 3, 9]
+        [1, 4]
     ]
 
     b = [
-        [1, 2, 3],
-        [4, 5, 6],
-        [7, 8, 9],
-        [9, 9, 9]
+        [1],
+        [2]
     ]
-
-    # a = [
-    #     [1, 2, 3],
-    #     [4, 5, 6]
-    # ]
-
-    # b = [
-    #     [1, 2, 3],
-    #     [4, 5, 6],
-    #     [7, 8, 9]
-    # ]
 
     #TODO: need a way to handle row vector "matrices"
     # essentially need a way to handle clean edge cases
