@@ -240,7 +240,7 @@ def sm_mult(matrix_a, matrix_b):
     matrix_b = block(matrix_b)
 
     matrix_c = recur_mult(matrix_a, matrix_b) # blocked + padded result matrix
-    matrix_c = unblock(matrix_c) #TODO: problem in unblock
+    matrix_c = unblock(matrix_c)
 
     trimmed_c = []
 
@@ -265,14 +265,8 @@ def main():
         [2]
     ]
 
-    #TODO: need a way to handle row vector "matrices"
-    # essentially need a way to handle clean edge cases
-    # also should check if dimensions can be mult. (this won't throw the same flag as other because padding)
     c = sm_mult(a, b)
     print(c)
-    print('blah blah')
-
-    #TODO: put all this stuff into a matrix math file that can be imported
 
 if __name__ == "__main__":
     main()
