@@ -65,14 +65,17 @@ def block(matrix):
     return [[a, b], [c, d]]
 
 def unblock(matrix):
-
+    #TODO: fix this
     if type(matrix[0][0][0]) == float or type(matrix[0][0][0]) == int:
         return [matrix[0][0] + matrix[1][0], matrix[0][1] + matrix[1][1]]
 
     unblocked = []
     for block_row in matrix:
-        for element in unblock(block_row):
-            unblocked.append(element) # don't append all of them
+        for e, element in enumerate(unblock(block_row)):
+            if len(unblocked) > e and len(unblocked[e]) <= len(unblocked):
+                unblocked[e] += element
+            else:
+                unblocked.append(element)
     return unblocked
 
 def matrix_add(matrix_a, matrix_b):
