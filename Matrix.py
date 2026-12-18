@@ -1,8 +1,12 @@
 class Matrix:
-    def __init__(self, lis):
-        self.array = lis
+    def __init__(self, lis=None):
+        self.array = self.unblock(lis) if lis else []
         self.rows = len(self.array)
         self.columns = len(self.array[0])
+
+    def is_scalar(self, item):
+        #TODO: is this even neccessary with unblock
+        pass
 
     def __add__(self, matrix_b):
         # can just do matrix_a + matrix_b in implementation
@@ -33,6 +37,21 @@ class Matrix:
             return Matrix(new_matrix[0])
         return Matrix(new_matrix)
 
+    def __sub__(self, matrix_b):
+        pass
+
+    def __mul__(self, matrix_b):
+        pass
+
+    def scalar_mult(self, scalar):
+        pass
+
+    def recur_mult(self, matrix_b):
+        pass
+
+    def strassen_mult(self, matrix_b):
+        pass
+
     def __getitem__(self, idx):
         if type(self.array[idx]) == int or type(self.array[idx]) == float:
             return self.array[idx]
@@ -45,7 +64,7 @@ class Matrix:
         return iter(self.array)
 
     def __str__(self):
-        #TODO, can recurvley use this for bracketed versions
+        #TODO, can recurvley use this for bracketed versions (not recursive if use unblock)
 
 
         toPrint = ""
@@ -65,3 +84,28 @@ class Matrix:
             toPrint +=  right + "\n"
 
         return toPrint
+
+    def pad(self, matrix_b):
+        pass
+
+    def square(self, n):
+        pass
+
+    def block(self):
+        pass
+
+    def unblock(self, matrix):
+        #TODO: fix unblock
+        if type(matrix[0][0]) == float or type(matrix[0][0]) == int:
+            return matrix
+        if type(matrix[0][0][0]) == float or type(matrix[0][0][0]) == int:
+            return [matrix[0][0] + matrix[1][0], matrix[0][1] + matrix[1][1]]
+
+        unblocked = []
+        for block_row in matrix:
+            for e, element in enumerate(self.unblock(block_row)):
+                if len(unblocked) > e and len(unblocked[e]) <= len(unblocked):
+                    unblocked[e] += element
+                else:
+                    unblocked.append(element)
+        return unblocked
