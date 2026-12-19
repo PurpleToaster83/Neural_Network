@@ -1,6 +1,6 @@
 class Matrix:
     def __init__(self, lis=None):
-        self.array = self.unblock(lis) if lis else []
+        self.array = lis if lis else []
         self.rows = len(self.array)
         self.columns = len(self.array[0])
 
@@ -53,9 +53,7 @@ class Matrix:
         pass
 
     def __getitem__(self, idx):
-        if type(self.array[idx]) == int or type(self.array[idx]) == float:
-            return self.array[idx]
-        return Matrix(self.array[idx])
+        return self.array[idx]
 
     def append(self, item):
         self.array.append(item)
@@ -64,15 +62,15 @@ class Matrix:
         return iter(self.array)
 
     def __str__(self):
-        #TODO, can recurvley use this for bracketed versions (not recursive if use unblock)
-
-
         toPrint = ""
         for r, row in enumerate(self.array):
-            if r == 0:
+            if self.rows == 1:
+                left = "["
+                right = "]"
+            elif r == 0:
                 left = "┌"
                 right = "┐"
-            elif r== self.rows -1:
+            elif r == self.rows - 1:
                 left = "└"
                 right = "┘"  
             else:
@@ -86,16 +84,38 @@ class Matrix:
         return toPrint
 
     def pad(self, matrix_b):
-        pass
+        # determine largest dimension amoung the two matrices
+        max_d = max(self.rows, self.columns, matrix_b.rows, matrix_b.columns)
+
+        # the side must be a power of 2
+        power = max_d.bit_length() - 1 # look for the MSB of max_d
+        if max_d % pow(2, power) != 0:
+            max_d = pow(2, power + 1)
+
+        self.square(max_d)
+        self.rows = self.columns = max_d
+        matrix_b.square(max_d)
+        matrix_b.rows = matrix_b.columns = max_d
 
     def square(self, n):
-        pass
+        # determine dimensions of matrix
+        r = self.rows
+        c = self.columns
+
+        # add zero padding if not 2 power to rows or columns
+        if r != n:
+            for _ in range(n - r):
+                self.append([0] * c)
+        if c != n:
+            for row in self.array:
+                for _ in range(n - c):
+                    row.append(0)
 
     def block(self):
         pass
 
     def unblock(self, matrix):
-        #TODO: fix unblock
+        #TODO: fix unblock, also make it so it doesn't have weird outer brackets for row vectors
         if type(matrix[0][0]) == float or type(matrix[0][0]) == int:
             return matrix
         if type(matrix[0][0][0]) == float or type(matrix[0][0][0]) == int:
