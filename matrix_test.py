@@ -13,9 +13,10 @@ def main():
     A = Matrix(a)
     B = Matrix(b)
 
-    print(A)
+    print(B)
     A.pad(B)
-    print(A)
+    print(B)
+
 
 if __name__ == "__main__":
     main()

@@ -112,7 +112,44 @@ class Matrix:
                     row.append(0)
 
     def block(self):
-        pass
+        #TODO: everything should be done in matrices
+        # do not return do stuff in place
+        # utalize is_scalar function
+
+        if (self.rows <= 2):
+            return
+
+        # determine dimensions of matrix
+        r = self.rows
+        col = self.columns
+
+        a = Matrix()
+        b = Matrix()
+        c = Matrix()
+        d = Matrix()
+
+        for ro, row in enumerate(self.array):
+            one_par = []
+            two_par = []
+
+            # segregate between left and right
+            for co, el in enumerate(row):
+                if (co <= (col / 2) - 1):
+                    one_par.append(el)
+                else:
+                    two_par.append(el)
+
+            # segregate left and right based on up or down
+            if (ro <= (r / 2) - 1):
+                a.append(one_par)
+                b.append(two_par)
+            else:
+                c.append(one_par)
+                d.append(two_par)
+
+        if len(a) > 2:
+            return [[self.block(a), self.block(b)], [self.block(c), self.block(d)]]
+        return [[a, b], [c, d]]
 
     def unblock(self, matrix):
         #TODO: fix unblock, also make it so it doesn't have weird outer brackets for row vectors
@@ -128,4 +165,3 @@ class Matrix:
                     unblocked[e] += element
                 else:
                     unblocked.append(element)
-        return unblocked
