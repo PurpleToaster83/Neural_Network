@@ -6,15 +6,17 @@ def main():
     ]
 
     b = [
-        [1],
-        [2]
-]
+        [1, 2, 3],
+        [2, 4, 6]
+    ]
 
     A = Matrix(a)
     B = Matrix(b)
 
     print(B)
     A.pad(B)
+    # A.block()
+    B.block()
     print(B)
 
 

@@ -97,6 +97,12 @@ class Matrix:
         matrix_b.square(max_d)
         matrix_b.rows = matrix_b.columns = max_d
 
+    def unpad(self, original_dimensions):
+        #TODO: need to have a way to figure out the original size of the matrix
+        # original dimensions should be tuple from sm_mult
+        # since sm_mult is only that should be calling pad/unpad + block/unblock
+        pass
+
     def square(self, n):
         # determine dimensions of matrix
         r = self.rows
@@ -123,7 +129,7 @@ class Matrix:
         r = self.rows
         col = self.columns
 
-        a = Matrix()
+        a = Matrix() #TODO: erroring here
         b = Matrix()
         c = Matrix()
         d = Matrix()
