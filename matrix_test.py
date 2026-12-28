@@ -17,6 +17,7 @@ def main():
     A.pad(B)
     # A.block()
     B.block()
+    B.unblock()
     print(B)
 
 

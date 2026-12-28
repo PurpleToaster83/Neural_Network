@@ -2,7 +2,7 @@ class Matrix:
     def __init__(self, lis=None):
         self.array = lis if lis else []
         self.rows = len(self.array)
-        self.columns = len(self.array[0])
+        self.columns = len(self.array[0]) if lis else 0
 
     def is_scalar(self, item):
         #TODO: is this even neccessary with unblock
@@ -121,6 +121,7 @@ class Matrix:
         #TODO: everything should be done in matrices
         # do not return do stuff in place
         # utalize is_scalar function
+        #TODO: this is currently not in place
 
         if (self.rows <= 2):
             return
@@ -129,7 +130,7 @@ class Matrix:
         r = self.rows
         col = self.columns
 
-        a = Matrix() #TODO: erroring here
+        a = Matrix() # make arrays by indexing and pass in then block these?
         b = Matrix()
         c = Matrix()
         d = Matrix()
@@ -153,21 +154,26 @@ class Matrix:
                 c.append(one_par)
                 d.append(two_par)
 
-        if len(a) > 2:
-            return [[self.block(a), self.block(b)], [self.block(c), self.block(d)]]
-        return [[a, b], [c, d]]
+        if a.rows > 2:
+            self.array [[a.block, b.block()], [c.block(), d.block()]]
+        else:
+            self.array = [[a, b], [c, d]]
 
-    def unblock(self, matrix):
+    def unblock(self):
         #TODO: fix unblock, also make it so it doesn't have weird outer brackets for row vectors
-        if type(matrix[0][0]) == float or type(matrix[0][0]) == int:
-            return matrix
-        if type(matrix[0][0][0]) == float or type(matrix[0][0][0]) == int:
-            return [matrix[0][0] + matrix[1][0], matrix[0][1] + matrix[1][1]]
+        if self.is_scalar(self.array[0][0]):
+            return
+        if self.is_scalar(self.array[0][0][0]):
+            self.array = [self.array[0][0] + self.array[1][0], self.array[0][1] + self.array[1][1]]
 
         unblocked = []
-        for block_row in matrix:
-            for e, element in enumerate(self.unblock(block_row)):
+        for block_row in self.array:
+            for e, element in enumerate(block_row.unblock()):
                 if len(unblocked) > e and len(unblocked[e]) <= len(unblocked):
                     unblocked[e] += element
                 else:
                     unblocked.append(element)
+        self.array = unblocked\
+
+    def transpose(self):
+        pass

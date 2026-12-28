@@ -434,12 +434,18 @@ def main():
     network.drop()
 
 
+    # for forward propogation: use dot product of weight transpose and inputs
+    # w0 = bias, x0 = 1
+
     # optimize the parameters of the network for the target
     print(f'Original Error: {network.getError()}')
     network.minimizeError()
     print(f'Updated Error: {network.getError()}')
 
+    #Once ready use the MNIST dataset
+
     print('finished')
 
 if __name__ == "__main__":
     main()
+
