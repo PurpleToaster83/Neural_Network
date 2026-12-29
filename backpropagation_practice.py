@@ -433,7 +433,6 @@ def main():
     network.drop()
     network.drop()
 
-
     # for forward propogation: use dot product of weight transpose and inputs
     # w0 = bias, x0 = 1
 

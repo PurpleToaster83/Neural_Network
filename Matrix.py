@@ -1,23 +1,27 @@
 class Matrix:
     def __init__(self, lis=None):
-        self.array = lis if lis else []
-        self.rows = len(self.array)
-        self.columns = len(self.array[0]) if lis else 0
+        if lis:
+            self.array = lis
+            self.rows = len(self.array) if not self.is_scalar(self.array[0]) else 1
+            self.columns = len(self.array[0]) if not self.is_scalar(self.array[0]) else len(self.array)
+        else:
+            self.array = []
+            self.rows = 0
+            self.columns = 0
 
     def is_scalar(self, item):
-        #TODO: is this even neccessary with unblock
-        pass
+        return type(item) == int or type(item) == float
+
+    def __eq__(self, matrix_b):
+        return self.array == matrix_b.array
 
     def __add__(self, matrix_b):
-        # can just do matrix_a + matrix_b in implementation
-        # test this function later
-
         scalar = False
-        if(type(self.array[0][0]) == float or type(self.array[0][0]) == int):
+        if self.is_scalar(self.array[0][0]):
             scalar = True
         
         row_vec = False
-        if(type(self.array[0]) == float or type(self.array[0]) == int):
+        if self.is_scalar(self.array[0]):
             fixed_a = [self.array]
             row_vec = True
         else:
@@ -38,13 +42,43 @@ class Matrix:
         return Matrix(new_matrix)
 
     def __sub__(self, matrix_b):
-        pass
+        return (self + self.scalar_mult(matrix_b))
+
+    def __rmul__(self, matrix_b):
+        return self.__mul__(matrix_b)
 
     def __mul__(self, matrix_b):
-        pass
+        if self.is_scalar(matrix_b):
+            return self.scalar_mult(matrix_b)
+        else:
+            return self.strassen_mult(matrix_b)
 
-    def scalar_mult(self, scalar):
-        pass
+    def scalar_mult(self, s):
+        row_vec = False
+        scalar = False
+        if self.is_scalar(self.array[0]):
+            fixed = [self.array]
+            row_vec = True
+        else:
+            fixed = self.array
+
+        copy = Matrix()
+
+        if self.is_scalar(fixed[0][0]):
+            scalar = True
+
+        for i in range(len(fixed)):
+            row = []
+            for j in range(len(fixed[0])):
+                if scalar:
+                    row.append(s * fixed[i][j])
+                else:
+                    row.append(self.scalar_mult(fixed[i][j], s))
+            copy.append(row)
+
+        if row_vec:
+            return copy[0]
+        return copy
 
     def recur_mult(self, matrix_b):
         pass
@@ -176,4 +210,13 @@ class Matrix:
         self.array = unblocked\
 
     def transpose(self):
-        pass
+        transposed = Matrix()
+
+        for c in range(self.columns):
+            new_row = []
+            for r in range(self.rows):
+                new_row.append(self.array[r][c])
+            transposed.append(new_row)
+        transposed.columns = self.rows
+        transposed.rows = self.columns
+        return transposed[0] if self.columns == 1 else transposed
