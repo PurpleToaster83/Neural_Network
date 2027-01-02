@@ -42,7 +42,7 @@ class Matrix:
         return Matrix(new_matrix)
 
     def __sub__(self, matrix_b):
-        return (self + self.scalar_mult(matrix_b))
+        return (self + (-1 * matrix_b))
 
     def __rmul__(self, matrix_b):
         return self.__mul__(matrix_b)
@@ -63,6 +63,8 @@ class Matrix:
             fixed = self.array
 
         copy = Matrix()
+        copy.rows = self.rows
+        copy.columns = self.columns
 
         if self.is_scalar(fixed[0][0]):
             scalar = True
@@ -74,6 +76,8 @@ class Matrix:
                     row.append(s * fixed[i][j])
                 else:
                     row.append(self.scalar_mult(fixed[i][j], s))
+            for j in range(copy.columns):
+                row.append(s * fixed[i][j])
             copy.append(row)
 
         if row_vec:
@@ -84,7 +88,27 @@ class Matrix:
         pass
 
     def strassen_mult(self, matrix_b):
-        pass
+        # prep the matrices
+        self.pad(matrix_b)
+        matrix_a = self.block()
+        matrix_b = matrix_b.block()
+
+        matrix_c = self.recur_mult(matrix_b) # blocked + padded result matrix
+        matrix_c = matrix_c.unblock()
+
+        trimmed_c = []
+
+        # get rid of padding 0s
+        for h in range(self.rows):
+            row = []
+            for e in range(matrix_b.columns):
+                row.append(matrix_c[h][e])
+            trimmed_c.append(row)
+
+        #TODO: need to unblock A and B too
+        if len(trimmed_c) == 1 and len(trimmed_c[0]) == 1:
+            return trimmed_c[0][0]
+        return trimmed_c
 
     def __getitem__(self, idx):
         return self.array[idx]
@@ -116,6 +140,9 @@ class Matrix:
             toPrint +=  right + "\n"
 
         return toPrint
+
+    def __repr__(self):
+        return f'{self.rows}\u00d7{self.columns} Matrix'
 
     def pad(self, matrix_b):
         # determine largest dimension amoung the two matrices

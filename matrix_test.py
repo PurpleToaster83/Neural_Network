@@ -24,7 +24,7 @@ def main():
     D = Matrix(d)
     EMPTY = Matrix()
 
-    result = (-1 * B)
+    result = (B - C)
     print(result)
 
 if __name__ == "__main__":
